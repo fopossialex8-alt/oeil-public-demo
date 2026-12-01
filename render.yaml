@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: oeil-public-demo
+    runtime: docker
+    plan: starter          # le disque persistant nécessite une offre payante
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false        # à saisir dans le tableau de bord Render
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "200"
+    disk:
+      name: oeil-data
+      mountPath: /var/data
+      sizeGB: 5

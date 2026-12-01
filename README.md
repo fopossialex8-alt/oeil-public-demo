@@ -42,7 +42,8 @@ npm run dev:front    # front sur http://localhost:5173 (proxy vers :4000)
 |---|---|---|
 | `PORT` | port du serveur | `4000` |
 | `ADMIN_PASSWORD` | mot de passe admin | `admin123` |
-| `TOKEN_SECRET` | secret de signature des sessions (12 h) | généré à chaque démarrage si absent |
+| `TOKEN_SECRET` | secret de signature des sessions (12 h) | `change-me-please` (à changer en production) |
+| `DATA_DIR` | dossier persistant pour la base et les fichiers envoyés | `backend/data` et `backend/uploads` |
 | `MAX_UPLOAD_MB` | taille max d'un fichier | `200` |
 
 ## Structure

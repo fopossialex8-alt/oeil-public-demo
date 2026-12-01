@@ -23,13 +23,15 @@ loadDotEnv(path.join(rootDir, '.env'));
  *   dataFile:string, uploadsDir:string, frontendDist:string}}
  */
 export function loadConfig(overrides = {}) {
+  // DATA_DIR : dossier persistant en production (disque monté chez l'hébergeur).
+  const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : null;
   return {
     port: Number(process.env.PORT ?? 4000),
     adminPassword: process.env.ADMIN_PASSWORD ?? 'admin123',
     tokenSecret: process.env.TOKEN_SECRET ?? 'change-me-please',
     maxUploadBytes: Number(process.env.MAX_UPLOAD_MB ?? 200) * 1024 * 1024,
-    dataFile: path.join(rootDir, 'data', 'db.json'),
-    uploadsDir: path.join(rootDir, 'uploads'),
+    dataFile: dataDir ? path.join(dataDir, 'db.json') : path.join(rootDir, 'data', 'db.json'),
+    uploadsDir: dataDir ? path.join(dataDir, 'uploads') : path.join(rootDir, 'uploads'),
     frontendDist: path.resolve(rootDir, '..', 'frontend', 'dist'),
     ...overrides,
   };
