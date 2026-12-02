@@ -37,10 +37,10 @@ img, video, iframe { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 
 /* En-tête */
-.site-header { background: var(--blush); border-bottom: 4px solid var(--orange); position: sticky; top: 0; z-index: 30; }
+.site-header { background: #ffffff; border-bottom: 4px solid var(--orange); position: sticky; top: 0; z-index: 30; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 6px; flex-wrap: wrap; }
 .brand { display: block; line-height: 0; }
-.brand img { height: 92px; width: auto; display: block; }
+.brand img { height: 100px; width: auto; display: block; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav a { text-decoration: none; padding: 7px 14px; border-radius: 999px; color: #3b3a3f; font-weight: 600; }
 .nav a:hover { background: #0c33401a; }
@@ -176,7 +176,7 @@ img, video, iframe { max-width: 100%; }
 /* Pied de page */
 .site-footer { background: var(--sea-deep); color: #cfe0e6; margin-top: 0; padding-block: 32px; }
 .site-footer__inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-.site-footer img { height: 76px; width: auto; background: var(--blush); border-radius: 10px; padding: 4px 8px; }
+.site-footer img { height: 72px; width: auto; background: #fff; border-radius: 10px; padding: 6px 12px; }
 .site-footer p { margin: 0; }
 
 /* Reels : plein écran immersif */
