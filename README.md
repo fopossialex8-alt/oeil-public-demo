@@ -1,6 +1,6 @@
-# Œil Public — site de démonstration
+# Ancrage — le reflet des migrants (site de démonstration)
 
-Site **fictif** (contenus inventés) qui reprend le nom du vrai projet. Il est indépendant du projet réel :
+Site **fictif** (contenus inventés) aux couleurs d'Ancrage. Il est indépendant du projet réel :
 back-end Node/Express + front React/Vite, avec une **interface d'administration** pour ajouter vidéos,
 articles, podcasts et événements, envoyer les fichiers, publier ou dépublier.
 

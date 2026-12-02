@@ -65,7 +65,9 @@ export function EditorPage() {
       toast.success(status === 'published' ? 'Contenu enregistré et publié.' : 'Brouillon enregistré.');
       navigate('/admin');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Enregistrement impossible.');
+      const message = err instanceof Error ? err.message : 'Enregistrement impossible.';
+      setError(message);
+      toast.error(`Échec de l'enregistrement : ${message}`);
       setSaving(false);
     }
   };

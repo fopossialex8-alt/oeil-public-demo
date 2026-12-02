@@ -90,6 +90,14 @@ export const api = {
   },
 };
 
+function uploadFailureMessage(status: number): string {
+  if (status === 413) return 'Fichier trop volumineux pour le serveur. Compressez la vidéo ou collez un lien YouTube / Vimeo.';
+  if (status === 502 || status === 503 || status === 504) {
+    return 'Le serveur n\'a pas répondu à temps (fichier trop lourd ou connexion lente). Réessayez ou collez un lien YouTube / Vimeo.';
+  }
+  return `Envoi impossible (erreur ${status}).`;
+}
+
 /** Envoie un média avec suivi de progression (XMLHttpRequest : fetch ne donne pas la progression d'envoi). */
 export function uploadMedia(file: File, onProgress: (ratio: number) => void): Promise<UploadedMedia> {
   return new Promise((resolve, reject) => {
@@ -98,7 +106,9 @@ export function uploadMedia(file: File, onProgress: (ratio: number) => void): Pr
     const token = tokenStore.get();
     if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`);
     xhr.upload.onprogress = (event) => event.lengthComputable && onProgress(event.loaded / event.total);
-    xhr.onerror = () => reject(new ApiError('Envoi impossible : le serveur est injoignable.', 0));
+    xhr.onerror = () =>
+      reject(new ApiError('Envoi interrompu : connexion coupée ou fichier trop lourd. Réessayez ou collez un lien YouTube / Vimeo.', 0));
+    xhr.ontimeout = xhr.onerror;
     xhr.onload = () => {
       let payload: { error?: { message?: string } } & Partial<UploadedMedia> = {};
       try {
@@ -108,7 +118,7 @@ export function uploadMedia(file: File, onProgress: (ratio: number) => void): Pr
       }
       if (xhr.status >= 200 && xhr.status < 300) return resolve(payload as UploadedMedia);
       if (xhr.status === 401) onUnauthorized();
-      reject(new ApiError(payload.error?.message ?? `Erreur ${xhr.status}`, xhr.status));
+      reject(new ApiError(payload.error?.message ?? uploadFailureMessage(xhr.status), xhr.status));
     };
     const form = new FormData();
     form.append('file', file);

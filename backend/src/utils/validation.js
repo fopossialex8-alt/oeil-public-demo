@@ -13,8 +13,10 @@ export function text(value, { field, required = false, max = 200 }) {
 
 /** URL http(s) ou chemin de média hébergé par l'application (/uploads/...). */
 export function mediaUrl(value, { field, required = false }) {
-  const url = text(value, { field, required, max: 2000 });
-  if (!url) return '';
+  const typed = text(value, { field, required, max: 2000 });
+  if (!typed) return '';
+  // « www.youtube.com/watch?v=… » collé sans schéma : on complète en https.
+  const url = /^[a-z][a-z0-9+.-]*:/i.test(typed) || typed.startsWith('/') || !/^[\w-]+(\.[\w-]+)+(:\d+)?([/?#]|$)/.test(typed) ? typed : `https://${typed}`;
   const isUpload = /^\/uploads\/[\w.-]+$/.test(url);
   let isHttp = false;
   try {

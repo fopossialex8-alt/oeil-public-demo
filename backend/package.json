@@ -2,7 +2,7 @@
   "name": "oeil-public-demo-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "API de démonstration du site Œil Public : contenus modulaires (article, vidéo, podcast, événement) et médias.",
+  "description": "API de démonstration du site Ancrage : contenus modulaires (article, vidéo, podcast, événement) et médias.",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

@@ -1,7 +1,7 @@
 {
   "name": "oeil-public-demo",
   "private": true,
-  "description": "Œil Public — site de démonstration (fictif) : back-end Express + front React, administration incluse.",
+  "description": "Ancrage — site de démonstration (fictif) : back-end Express + front React, administration incluse.",
   "scripts": {
     "install:all": "npm --prefix backend install && npm --prefix frontend install",
     "build": "npm --prefix frontend run build",

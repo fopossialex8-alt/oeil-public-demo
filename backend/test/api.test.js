@@ -126,3 +126,24 @@ describe('contenus', () => {
     assert.equal(res.status, 400);
   });
 });
+
+describe('liens vidéo', () => {
+  let ctx;
+  before(async () => (ctx = await startTestServer()));
+  after(() => ctx.close());
+
+  const video = (videoUrl) => ({ type: 'video', title: 'Vidéo par lien', status: 'published', details: { videoUrl } });
+
+  it('complète en https un lien collé sans schéma', async () => {
+    const token = await ctx.login();
+    const res = await ctx.api('POST', '/api/admin/content', { token, body: video('www.youtube.com/watch?v=dQw4w9WgXcQ') });
+    assert.equal(res.status, 201);
+    assert.equal(res.body.details.videoUrl, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  });
+
+  it('refuse toujours un texte qui n\'est pas une adresse', async () => {
+    const token = await ctx.login();
+    const res = await ctx.api('POST', '/api/admin/content', { token, body: video('pas une adresse') });
+    assert.equal(res.status, 400);
+  });
+});

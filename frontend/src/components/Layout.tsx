@@ -7,11 +7,8 @@ export function Layout() {
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link to="/" className="brand" aria-label="Œil Public — accueil">
-            <span className="brand__mark" aria-hidden="true">
-              ◉
-            </span>
-            Œil Public
+          <Link to="/" className="brand" aria-label="Ancrage, le reflet des migrants — accueil">
+            <img src="/logo.png" alt="Ancrage — le reflet des migrants" width="888" height="396" />
           </Link>
           <nav className="nav" aria-label="Navigation principale">
             <NavLink to="/" end>
@@ -29,7 +26,7 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="container">
-          Œil Public — site de démonstration. Tous les contenus sont fictifs.
+          Ancrage, le reflet des migrants — site de démonstration. Tous les contenus sont fictifs.
         </div>
       </footer>
     </>

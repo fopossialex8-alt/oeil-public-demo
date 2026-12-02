@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { uploadMedia } from '../api/client';
 import { formatBytes } from '../utils/format';
+import { normalizeUrl } from '../utils/media';
 
 type MediaKind = 'video' | 'audio' | 'image';
 
@@ -57,6 +58,7 @@ export function UploadField({ label, kind, value, onChange, hint, required }: Pr
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onBlur={(e) => kind !== 'image' || e.target.value ? onChange(normalizeUrl(e.target.value)) : undefined}
           placeholder="https://… ou envoyez un fichier"
           required={required}
         />

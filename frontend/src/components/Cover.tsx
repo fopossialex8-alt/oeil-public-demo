@@ -19,7 +19,7 @@ export function Cover({ src, title, kind, className = '' }: Props) {
       style={{ background: `linear-gradient(135deg, hsl(${hue} 55% 28%), hsl(${hue} 60% 42%))` }}
       aria-hidden="true"
     >
-      <span>{title.trim().charAt(0).toUpperCase() || 'Œ'}</span>
+      <span>{title.trim().charAt(0).toUpperCase() || 'A'}</span>
     </div>
   );
 }
