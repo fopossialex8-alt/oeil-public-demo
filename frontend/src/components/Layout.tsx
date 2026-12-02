@@ -1,10 +1,12 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useMatch } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
 export function Layout() {
   const { isAdmin } = useAuth();
+  const immersive = useMatch('/reels/*') !== null;
+  const home = useMatch({ path: '/', end: true }) !== null;
   return (
-    <>
+    <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
       <header className="site-header">
         <div className="container site-header__inner">
           <Link to="/" className="brand" aria-label="Ancrage, le reflet des migrants — accueil">
@@ -14,6 +16,7 @@ export function Layout() {
             <NavLink to="/" end>
               Accueil
             </NavLink>
+            <NavLink to="/reels">Reels</NavLink>
             <NavLink to="/bibliotheque">Bibliothèque</NavLink>
             <NavLink to="/admin" className="nav__admin">
               {isAdmin ? 'Administration' : 'Connexion'}
@@ -21,14 +24,17 @@ export function Layout() {
           </nav>
         </div>
       </header>
-      <main className="container main">
+      <main className={immersive ? 'main main--immersive' : home ? 'main main--home' : 'container main'}>
         <Outlet />
       </main>
-      <footer className="site-footer">
-        <div className="container">
-          Ancrage, le reflet des migrants — site de démonstration. Tous les contenus sont fictifs.
-        </div>
-      </footer>
-    </>
+      {!immersive && (
+        <footer className="site-footer">
+          <div className="container site-footer__inner">
+            <img src="/logo.png" alt="Ancrage — le reflet des migrants" width="888" height="396" />
+            <p>Site de démonstration : tous les contenus sont fictifs.</p>
+          </div>
+        </footer>
+      )}
+    </div>
   );
 }

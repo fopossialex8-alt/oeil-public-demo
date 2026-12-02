@@ -147,3 +147,28 @@ describe('liens vidéo', () => {
     assert.equal(res.status, 400);
   });
 });
+
+describe('reels', () => {
+  let ctx;
+  before(async () => (ctx = await startTestServer({ seed: true })));
+  after(() => ctx.close());
+
+  it('les reels d\'exemple sont publiés et filtrables par type', async () => {
+    const res = await ctx.api('GET', '/api/content?type=reel');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.total, 4);
+    assert.ok(res.body.items.every((item) => item.type === 'reel' && item.details.videoUrl.startsWith('/uploads/')));
+  });
+
+  it('valide un reel : vidéo obligatoire, légende limitée', async () => {
+    const token = await ctx.login();
+    const bad = await ctx.api('POST', '/api/admin/content', { token, body: { type: 'reel', title: 'Sans vidéo', details: {} } });
+    assert.equal(bad.status, 400);
+    const ok = await ctx.api('POST', '/api/admin/content', {
+      token,
+      body: { type: 'reel', title: 'Mon reel', status: 'published', details: { videoUrl: 'https://youtube.com/shorts/dQw4w9WgXcQ', caption: 'Légende' } },
+    });
+    assert.equal(ok.status, 201);
+    assert.equal(ok.body.details.caption, 'Légende');
+  });
+});

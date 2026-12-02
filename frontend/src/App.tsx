@@ -4,6 +4,7 @@ import { ContentPage } from './pages/ContentPage';
 import { HomePage } from './pages/HomePage';
 import { LibraryPage } from './pages/LibraryPage';
 import { NotFound } from './pages/NotFound';
+import { ReelsPage } from './pages/ReelsPage';
 import { AdminGuard } from './pages/admin/AdminGuard';
 import { DashboardPage } from './pages/admin/DashboardPage';
 import { EditorPage } from './pages/admin/EditorPage';
@@ -15,6 +16,8 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="bibliotheque" element={<LibraryPage />} />
+        <Route path="reels" element={<ReelsPage />} />
+        <Route path="reels/:id" element={<ReelsPage />} />
         <Route path="contenu/:id" element={<ContentPage />} />
         <Route path="admin" element={<AdminGuard />}>
           <Route index element={<DashboardPage />} />

@@ -1,4 +1,4 @@
-export type ContentKind = 'article' | 'video' | 'podcast' | 'event';
+export type ContentKind = 'article' | 'video' | 'reel' | 'podcast' | 'event';
 export type ContentStatus = 'draft' | 'published';
 
 export interface ArticleDetails {
@@ -8,6 +8,11 @@ export interface VideoDetails {
   videoUrl: string;
   durationSeconds: number | null;
   description: string;
+}
+export interface ReelDetails {
+  videoUrl: string;
+  durationSeconds: number | null;
+  caption: string;
 }
 export interface PodcastDetails {
   audioUrl: string;
@@ -24,6 +29,7 @@ export interface EventDetails {
 export interface DetailsByKind {
   article: ArticleDetails;
   video: VideoDetails;
+  reel: ReelDetails;
   podcast: PodcastDetails;
   event: EventDetails;
 }

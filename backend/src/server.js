@@ -1,11 +1,12 @@
 import { createApp } from './app.js';
 import { loadConfig } from './config.js';
-import { seedIfEmpty } from './seed.js';
+import { ensureDemoReels, seedIfEmpty } from './seed.js';
 import { JsonStore } from './store/jsonStore.js';
 
 const config = loadConfig();
 const store = new JsonStore(config.dataFile);
 await seedIfEmpty(store, config);
+await ensureDemoReels(store, config);
 
 createApp(config, store).listen(config.port, () => {
   console.log(`Ancrage (démo) — http://localhost:${config.port}`);

@@ -36,6 +36,46 @@ const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString()
 const LOREM = (topic) =>
   `${topic} est au cœur des préoccupations des habitants. Cette contribution de démonstration illustre la mise en page d'un article long : paragraphes séparés, ton éditorial et lecture confortable.\n\nPour ajouter vos propres articles, ouvrez l'interface d'administration, choisissez « Nouveau contenu » puis le type « Article ». Le texte accepte plusieurs paragraphes séparés par une ligne vide.\n\nTout ce contenu est fictif et peut être modifié ou supprimé depuis l'administration.`;
 
+const REELS = [
+  { n: 1, title: 'Accueillir : un quartier, trois langues', caption: 'Dans une rue, trois langues se croisent chaque matin. Reel de démonstration.', genre: 'g-societe', tags: ['accueil', 'quartier'] },
+  { n: 2, title: 'Le départ : la valise de trois générations', caption: 'Ce que l\'on emporte, ce que l\'on transmet. Reel de démonstration.', genre: 'g-culture', tags: ['depart', 'memoire'] },
+  { n: 3, title: 'À table : apprendre le français en cuisinant', caption: 'Un atelier où l\'on apprend les mots en préparant le repas. Reel de démonstration.', genre: 'g-societe', tags: ['atelier', 'cuisine'] },
+  { n: 4, title: 'Dix ans après : revoir la maison', caption: 'Un retour au pays, filmé en une minute. Reel de démonstration.', genre: 'g-enquete', tags: ['retour', 'portrait'] },
+];
+
+/** Copie les médias des reels d'exemple et renvoie les contenus correspondants. */
+async function buildDemoReels(config) {
+  await mkdir(config.uploadsDir, { recursive: true });
+  const items = [];
+  for (const reel of REELS) {
+    await copyFile(path.join(assetsDir, `reel-${reel.n}.mp4`), path.join(config.uploadsDir, `seed-reel-${reel.n}.mp4`));
+    await copyFile(path.join(assetsDir, `reel-${reel.n}.jpg`), path.join(config.uploadsDir, `seed-reel-${reel.n}.jpg`));
+    const date = daysAgo(reel.n - 0.5);
+    items.push({
+      id: `c-seed-reel-${reel.n}`, type: 'reel', title: reel.title, subtitle: '', status: 'published', genreIds: [reel.genre],
+      tags: reel.tags, featured: false, authorName: 'Rédaction', coverUrl: `/uploads/seed-reel-${reel.n}.jpg`,
+      details: { videoUrl: `/uploads/seed-reel-${reel.n}.mp4`, durationSeconds: 8, caption: reel.caption },
+      createdAt: date, updatedAt: date, publishedAt: date,
+    });
+  }
+  return items;
+}
+
+/**
+ * Ajoute les reels d'exemple une seule fois aux bases créées avant l'existence de ce type
+ * (l'indicateur `meta` évite de les recréer si le client les supprime).
+ */
+export async function ensureDemoReels(store, config) {
+  if (store.isEmpty || store.collection('meta').some((m) => m.key === 'demoReels')) return false;
+  const alreadyHasReels = store.collection('content').some((item) => item.type === 'reel');
+  const items = alreadyHasReels ? [] : await buildDemoReels(config);
+  await store.update((data) => {
+    data.content.push(...items);
+    (data.meta ??= []).push({ key: 'demoReels' });
+  });
+  return items.length > 0;
+}
+
 /** Insère un jeu de contenus fictifs (avec vidéos et audio réels) si le stockage est vide. */
 export async function seedIfEmpty(store, config, { force = false } = {}) {
   if (!force && !store.isEmpty) return false;
@@ -62,9 +102,11 @@ export async function seedIfEmpty(store, config, { force = false } = {}) {
     { ...base, id: 'c-seed-07', type: 'article', title: 'Brouillon : prochain dossier', subtitle: 'Non publié — visible uniquement dans l\'administration.', status: 'draft', genreIds: ['g-enquete'], tags: [], coverUrl: '', details: { body: LOREM('Le prochain dossier') }, publishedAt: null },
   ].map((item) => ({ createdAt: item.publishedAt ?? daysAgo(0), updatedAt: item.publishedAt ?? daysAgo(0), ...item }));
 
+  const reels = await buildDemoReels(config);
   await store.update((data) => {
     data.genres = GENRES;
-    data.content = content;
+    data.content = [...content, ...reels];
+    data.meta = [{ key: 'demoReels' }];
   });
   return true;
 }

@@ -2,7 +2,7 @@
 
 Site **fictif** (contenus inventés) aux couleurs d'Ancrage. Il est indépendant du projet réel :
 back-end Node/Express + front React/Vite, avec une **interface d'administration** pour ajouter vidéos,
-articles, podcasts et événements, envoyer les fichiers, publier ou dépublier.
+articles, vidéos, **reels**, podcasts et événements, envoyer les fichiers, publier ou dépublier.
 
 ## Prérequis
 - Node.js **20 ou plus** (`node --version`)
@@ -31,7 +31,8 @@ npm run dev:front    # front sur http://localhost:5173 (proxy vers :4000)
 
 ## Utiliser l'administration
 1. `/admin` → saisir le mot de passe.
-2. **Nouveau contenu** → choisir le type (article, vidéo, podcast, événement).
+2. **Nouveau contenu** → choisir le type (article, vidéo, **reel**, podcast, événement).
+   Un **reel** est une vidéo courte verticale (9:16, 90 s conseillées) : elle apparaît dans le fil plein écran `/reels` et dans le rail de l'accueil.
 3. Pour une vidéo : **Envoyer un fichier** (MP4/WebM, 200 Mo max par défaut) ou coller un lien direct, YouTube ou Vimeo.
 4. **Enregistrer en brouillon** (invisible du public) ou **Publier**.
 5. Le tableau de bord permet de filtrer, publier/dépublier, modifier et supprimer (les fichiers devenus inutiles sont effacés).
@@ -59,6 +60,9 @@ frontend/src
   contentTypes/  registre côté interface (affichage + champs d'édition)
   pages/, pages/admin/, components/, hooks/, utils/
 ```
+
+## Les reels
+Fil vertical plein écran (`/reels`, `/reels/:id`) : lecture automatique du reel visible, son coupé par défaut, passage au suivant par défilement, flèches du clavier ou boutons, j'aime (enregistré dans le navigateur) et partage de lien. Fichiers MP4/WebM, liens directs ou YouTube Shorts.
 
 ## Ajouter un nouveau type de contenu (ex. « galerie »)
 1. **Back** : créer `backend/src/contentTypes/gallery.js` (`{ type, label, validateDetails }`) et l'ajouter dans `contentTypes/index.js`.

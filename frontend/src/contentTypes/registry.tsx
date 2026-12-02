@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import type { ContentItem, ContentKind, DetailsByKind } from '../api/types';
 import { NumberField, TextArea, TextField } from '../components/Fields';
 import { AudioPlayer, VideoPlayer } from '../components/MediaPlayer';
@@ -33,6 +34,12 @@ export const contentTypes: { [K in ContentKind]: TypeInfo<K> } = {
     emptyDetails: () => ({ videoUrl: '', durationSeconds: null, description: '' }),
     excerpt: (d) => truncate(d.description),
   },
+  reel: {
+    label: 'Reel',
+    plural: 'Reels',
+    emptyDetails: () => ({ videoUrl: '', durationSeconds: null, caption: '' }),
+    excerpt: (d) => truncate(d.caption),
+  },
   podcast: {
     label: 'Podcast',
     plural: 'Podcasts',
@@ -59,6 +66,8 @@ export function excerptOf(item: ContentItem): string {
       return contentTypes.article.excerpt(item.details);
     case 'video':
       return contentTypes.video.excerpt(item.details);
+    case 'reel':
+      return contentTypes.reel.excerpt(item.details);
     case 'podcast':
       return contentTypes.podcast.excerpt(item.details);
     case 'event':
@@ -91,6 +100,22 @@ export function renderDetail(item: ContentItem): ReactNode {
           <div className="prose">
             <Paragraphs text={item.details.description} />
           </div>
+        </>
+      );
+    case 'reel':
+      return (
+        <>
+          <div className="reel-solo">
+            <VideoPlayer url={item.details.videoUrl} title={item.title} poster={item.coverUrl} />
+          </div>
+          <div className="prose">
+            <Paragraphs text={item.details.caption} />
+          </div>
+          <p>
+            <Link className="btn" to={`/reels/${item.id}`}>
+              Voir dans le fil des reels
+            </Link>
+          </p>
         </>
       );
     case 'podcast':
@@ -166,6 +191,23 @@ export function renderEditor({ kind, details, onChange }: EditorProps): ReactNod
           />
           <NumberField label="Durée (secondes)" value={d.durationSeconds} onChange={(durationSeconds) => onChange({ ...d, durationSeconds })} />
           <TextArea label="Description" value={d.description} onChange={(description) => onChange({ ...d, description })} />
+        </>
+      );
+    }
+    case 'reel': {
+      const d = details as DetailsByKind['reel'];
+      return (
+        <>
+          <UploadField
+            label="Vidéo verticale"
+            kind="video"
+            required
+            value={d.videoUrl}
+            onChange={(videoUrl) => onChange({ ...d, videoUrl })}
+            hint="Format vertical 9:16, 90 secondes maximum conseillé. Fichier MP4/WebM, lien direct ou lien YouTube Shorts."
+          />
+          <NumberField label="Durée (secondes)" value={d.durationSeconds} onChange={(durationSeconds) => onChange({ ...d, durationSeconds })} />
+          <TextArea label="Légende" rows={3} value={d.caption} onChange={(caption) => onChange({ ...d, caption })} />
         </>
       );
     }
