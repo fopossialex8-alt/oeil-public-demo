@@ -43,7 +43,7 @@ export function HomePage() {
       <section className="hero">
         <div className="container hero__inner">
           <div className="hero__text">
-            <h1>Chaque départ a une histoire.</h1>
+            <h1>Le Reflet du migrant</h1>
             <p>Récits, vidéos, podcasts et reels : les parcours de celles et ceux qui ont pris la route, racontés avec leurs mots.</p>
             <div className="hero__actions">
               <Link className="btn btn--sun" to="/reels">
